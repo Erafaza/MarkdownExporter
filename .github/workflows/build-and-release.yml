@@ -19,6 +19,7 @@ jobs:
     env:
       # Prevents onnxruntime-node from trying to download CUDA binaries on fresh machines
       npm_config_onnxruntime_node_install: skip
+      npm_config_onnxruntime_node_install_cuda: skip
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -63,3 +64,5 @@ jobs:
         with:
           files: ai-md-exporter.vsix
           generate_release_notes: true
+
+  
