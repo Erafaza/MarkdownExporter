@@ -1,4 +1,5 @@
 
+
 # AI Markdown Exporter for VS Code
 
 A lightweight, offline-first, cross-platform VS Code extension that exports selected project scripts into clean Markdown files with an interactive sidebar ASCII tree, clickable Markdown navigation, and a local 22.7M parameter AI intent controller.
@@ -17,4 +18,14 @@ A lightweight, offline-first, cross-platform VS Code extension that exports sele
 
 ```bash
 curl -L [https://github.com/Erafaza/MarkdownExporter/releases/latest/download/ai-md-exporter.vsix](https://github.com/Erafaza/MarkdownExporter/releases/latest/download/ai-md-exporter.vsix) -o /tmp/ai-md-exporter.vsix && code --install-extension /tmp/ai-md-exporter.vsix --force && rm -f /tmp/ai-md-exporter.vsix
+```
+
+
+
+### Windows (Default VS Code — PowerShell)
+
+Open **PowerShell** (or the VS Code terminal on Windows) and run:
+
+```powershell
+$f = "$env:TEMP\ai-md-exporter.vsix"; Invoke-WebRequest "[https://github.com/Erafaza/MarkdownExporter/releases/latest/download/ai-md-exporter.vsix](https://github.com/Erafaza/MarkdownExporter/releases/latest/download/ai-md-exporter.vsix)" -OutFile $f; code --install-extension $f --force; Remove-Item$f
 ```
