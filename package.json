@@ -1,0 +1,71 @@
+{
+  "name": "ai-md-exporter",
+  "displayName": "AI Markdown Exporter",
+  "description": "Export scripts into customizable Markdown files controlled by a lightweight local AI.",
+  "version": "0.1.0",
+  "publisher": "erafaza",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-md-exporter-sidebar",
+          "title": "MD Exporter",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-md-exporter-sidebar": [
+        {
+          "type": "webview",
+          "id": "ai-md-exporter.chatView",
+          "name": "Export Controller"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ai-md-exporter.quickExport",
+        "title": "MD Exporter: Quick Prompt Export"
+      }
+    ]
+  },
+  "scripts": {
+   "vscode:prepublish": "npm run package",
+    "check": "tsc --noEmit --pretty && node esbuild.js",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "build:test": "rm -f .npmrc *.vsix && npx tsc --noEmit --pretty && npm run package && npx @vscode/vsce package --no-dependencies && npx @vscode/vsce ls --tree && code --install-extension *.vsix --force",
+    "ship:market": "npx tsc --noEmit --pretty && npm run package && npx @vscode/vsce publish --no-dependencies"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.24.2": true
+  },
+
+    "license": "MIT",
+  "homepage": "https://github.com/Erafaza/MarkdownExporter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Erafaza/MarkdownExporter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Erafaza/MarkdownExporter/issues"
+  }
+}

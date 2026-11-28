@@ -1,0 +1,65 @@
+name: Build, Test & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-cross-platform:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      # Prevents onnxruntime-node from trying to download CUDA binaries on fresh machines
+      npm_config_onnxruntime_node_install: skip
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check TypeScript
+        run: npx tsc --noEmit --pretty
+
+      - name: Bundle production extension
+        run: npm run package
+
+      - name: Package universal VSIX
+        run: npx @vscode/vsce package --no-dependencies -o ai-md-exporter.vsix
+
+      - name: Upload VSIX artifact (from Linux build)
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-md-exporter-vsix
+          path: ai-md-exporter.vsix
+
+  publish-release:
+    needs: verify-cross-platform
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: ai-md-exporter-vsix
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ai-md-exporter.vsix
+          generate_release_notes: true

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.vsix
+.npmrc
+.DS_Store
